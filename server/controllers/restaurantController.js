@@ -5,8 +5,7 @@ export const createRestaurantProfile = async (req, res) => {
   try {
 
   const { name, description, address, phone, cuisine } = req.body;
-
-const logo = req.file ? `/uploads/${req.file.filename}` : '';
+  const logo = req.file ? req.file.path : '';
 
     // Check required fields
     if (!name || !address || !phone || !cuisine) {
@@ -78,9 +77,7 @@ export const updateRestaurantProfile = async (req, res) => {
   try {
     const { name, description, address, phone, cuisine } = req.body;
 
-const logo = req.file
-  ? `/uploads/${req.file.filename}`
-  : undefined;
+ const logo = req.file ? req.file.path : undefined;
 
     const restaurant = await Restaurant.findOne({
       owner: req.user._id

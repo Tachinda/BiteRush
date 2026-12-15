@@ -9,7 +9,7 @@ import {
 
 const router = express.Router();
 
-// Register a new user
+// Register a new user   
 router.post('/register', registerUser);
 router.post('/login', loginUser);
 // Get logged-in user's information

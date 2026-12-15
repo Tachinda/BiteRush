@@ -23,7 +23,7 @@ console.log('Received file:', req.file);
       description,
       price,
       category,
-      image: req.file ? `/uploads/${req.file.filename}` : '',
+     image: req.file ? req.file.path : '',
     });
 
     res.status(201).json({
@@ -93,7 +93,7 @@ export const updateMenuItem = async (req, res) => {
     menuItem.description = description ?? menuItem.description;
     menuItem.price = price ?? menuItem.price;
     menuItem.category = category ?? menuItem.category;
-menuItem.image = req.file ? `/uploads/${req.file.filename}` : menuItem.image;
+menuItem.image = req.file ? req.file.path : menuItem.image;
     await menuItem.save();
 
     res.status(200).json({

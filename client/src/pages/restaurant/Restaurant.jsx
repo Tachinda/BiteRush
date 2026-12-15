@@ -58,7 +58,7 @@ useEffect(() => {
       const token = localStorage.getItem('token');
 
       const response = await fetch(
-        'http://localhost:5000/api/restaurants/profile',
+        'https://bite-rush-one.vercel.app/api/restaurants/profile',
         {
           headers: {
             Authorization: `Bearer ${token}`
@@ -92,7 +92,7 @@ const fetchAnalytics = async () => {
     const token = localStorage.getItem('token');
 
     const response = await fetch(
-      'http://localhost:5000/api/orders/analytics',
+      'https://bite-rush-one.vercel.app/api/orders/analytics',
       {
         headers: {
           Authorization: `Bearer ${token}`
@@ -143,7 +143,7 @@ const handleEditMeal = (meal) => {
 const confirmDeleteMeal = async () => {
   try {
     const response = await fetch(
-      `http://localhost:5000/api/menu/${mealToDelete}`,
+      `https://bite-rush-one.vercel.app/api/menu/${mealToDelete}`,
       {
         method: 'DELETE',
         headers: {
@@ -172,7 +172,7 @@ const confirmDeleteMeal = async () => {
  
 const handleToggleAvailability = async (id) => {
   try {
-    const response = await fetch(`http://localhost:5000/api/menu/${id}/availability`, {
+    const response = await fetch(`https://bite-rush-one.vercel.app/api/menu/${id}/availability`, {
       method: 'PATCH',
       headers: {
         'Authorization': `Bearer ${localStorage.getItem('token')}`
@@ -197,8 +197,8 @@ const handleAddMeal = async (e) => {
 
   try {
     const url = editingMealId
-      ? `http://localhost:5000/api/menu/${editingMealId}`
-      : 'http://localhost:5000/api/menu';
+      ? `https://bite-rush-one.vercel.app/api/menu/${editingMealId}`
+      : 'https://bite-rush-one.vercel.app/api/menu';
 
     // Create FormData
     const formData = new FormData();
@@ -255,7 +255,7 @@ const handleAddMeal = async (e) => {
 };
 const fetchMeals = async () => {
   try {
-    const response = await fetch('http://localhost:5000/api/menu', {
+    const response = await fetch('https://bite-rush-one.vercel.app/api/menu', {
       headers: {
         'Authorization': `Bearer ${localStorage.getItem('token')}`
       }
@@ -278,7 +278,7 @@ const fetchMeals = async () => {
 };
 const fetchOrders = async () => {
   try {
-    const response = await fetch('http://localhost:5000/api/orders', {
+    const response = await fetch('https://bite-rush-one.vercel.app/api/orders', {
       headers: {
         'Authorization': `Bearer ${localStorage.getItem('token')}`
       }
@@ -301,7 +301,7 @@ const fetchDashboardStats = async () => {
     const token = localStorage.getItem('token');
 
     const response = await fetch(
-      'http://localhost:5000/api/orders/dashboard-stats',
+      'https://bite-rush-one.vercel.app/api/orders/dashboard-stats',
       {
         headers: {
           Authorization: `Bearer ${token}`
@@ -327,7 +327,7 @@ useEffect(() => {
 const updateOrderStatus = async (orderId, status) => {
   try {
     const response = await fetch(
-      `http://localhost:5000/api/orders/${orderId}/status`,
+      `https://bite-rush-one.vercel.app/api/orders/${orderId}/status`,
       {
         method: 'PATCH',
         headers: {
@@ -360,7 +360,7 @@ const updateOrderStatus = async (orderId, status) => {
 const handleClearRestaurantOrder = async (orderId) => {
   try {
     const response = await fetch(
-      `http://localhost:5000/api/orders/${orderId}/clear`,
+      `https://bite-rush-one.vercel.app/api/orders/${orderId}/clear`,
       {
         method: 'PATCH',
         headers: {
@@ -404,7 +404,7 @@ if (selectedLogo) {
 }
 
 const response = await fetch(
-  'http://localhost:5000/api/restaurants/profile',
+  'https://bite-rush-one.vercel.app/api/restaurants/profile',
   {
     method: profileExists ? 'PUT' : 'POST',
     headers: {
@@ -635,7 +635,7 @@ const response = await fetch(
   />
 ) : formData.logo ? (
   <img
-    src={`http://localhost:5000${formData.logo}`}
+    src={`https://bite-rush-one.vercel.app${formData.logo}`}
     alt="Restaurant Logo"
     width="120"
     height="120"
@@ -735,7 +735,7 @@ const response = await fetch(
         <div className="meal-image">
   {meal.image ? (
     <img
-      src={`http://localhost:5000${meal.image}`}
+      src={`https://bite-rush-one.vercel.app${meal.image}`}
       alt={meal.name}
     />
   ) : (

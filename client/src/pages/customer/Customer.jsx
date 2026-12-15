@@ -31,7 +31,7 @@ const fetchCustomerProfile = async () => {
     const token = localStorage.getItem('token');
 
     const response = await fetch(
-      'http://localhost:5000/api/auth/me',
+      'https://bite-rush-one.vercel.app/api/auth/me',
       {
         headers: {
           Authorization: `Bearer ${token}`
@@ -60,7 +60,7 @@ const handleUpdateProfile = async () => {
   try {
     const token = localStorage.getItem('token');
 
-    const response = await fetch('http://localhost:5000/api/auth/me', {
+    const response = await fetch('https://bite-rush-one.vercel.app/api/auth/me', {
       method: 'PUT',
       headers: {
         'Content-Type': 'application/json',
@@ -91,7 +91,7 @@ const handleUpdateProfile = async () => {
   useEffect(() => {
   const fetchRestaurants = async () => {
     try {
-      const response = await fetch('http://localhost:5000/api/restaurants');
+      const response = await fetch('https://bite-rush-one.vercel.app/api/restaurants');
 
       const data = await response.json();
 
@@ -115,7 +115,7 @@ const handleClearCustomerOrder = async (orderId) => {
     const token = localStorage.getItem('token');
 
     const response = await fetch(
-      `http://localhost:5000/api/orders/my-orders/${orderId}/clear`,
+      `https://bite-rush-one.vercel.app/api/orders/my-orders/${orderId}/clear`,
       {
         method: 'PATCH',
         headers: {
@@ -155,7 +155,7 @@ const fetchCustomerOrders = async () => {
     const token = localStorage.getItem('token');
 
     const response = await fetch(
-      'http://localhost:5000/api/orders/my-orders',
+      'https://bite-rush-one.vercel.app/api/orders/my-orders',
       {
         headers: {
           Authorization: `Bearer ${token}`
@@ -225,7 +225,7 @@ const handlePlaceOrder = async () => {
   try {
     const token = localStorage.getItem('token');
 
-    const response = await fetch('http://localhost:5000/api/orders', {
+    const response = await fetch('https://bite-rush-one.vercel.app/api/orders', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -263,7 +263,7 @@ const handlePlaceOrder = async () => {
 const fetchRestaurantMeals = async (restaurantId) => {
   try {
     const response = await fetch(
-      `http://localhost:5000/api/menu/restaurant/${restaurantId}`
+      `https://bite-rush-one.vercel.app/api/menu/restaurant/${restaurantId}`
     );
 
     const data = await response.json();
@@ -281,7 +281,7 @@ const fetchRestaurantMeals = async (restaurantId) => {
 const fetchPopularMeals = async () => {
   try {
     const response = await fetch(
-      'http://localhost:5000/api/menu/popular'
+      'https://bite-rush-one.vercel.app/api/menu/popular'
     );
 
     const data = await response.json();
@@ -299,7 +299,7 @@ const fetchPopularMeals = async () => {
 const fetchCategoryMeals = async (category) => {
   try {
     const response = await fetch(
-      `http://localhost:5000/api/menu/category/${encodeURIComponent(category)}`
+      `https://bite-rush-one.vercel.app/api/menu/category/${encodeURIComponent(category)}`
     );
 
     const data = await response.json();
@@ -417,7 +417,7 @@ const fetchCategoryMeals = async (category) => {
   >
     {restaurant.logo && (
       <img
-        src={`http://localhost:5000${restaurant.logo}`}
+        src={`https://bite-rush-one.vercel.app${restaurant.logo}`}
         alt={restaurant.name}
       />
     )}
@@ -500,7 +500,7 @@ const fetchCategoryMeals = async (category) => {
 
             {meal.image && (
               <img
-                src={`http://localhost:5000${meal.image}`}
+                src={`https://bite-rush-one.vercel.app${meal.image}`}
                 alt={meal.name}
               />
             )}
@@ -532,7 +532,7 @@ const fetchCategoryMeals = async (category) => {
         <div className="customer-home-popular-card" key={meal._id}>
           {meal.image && (
             <img
-              src={`http://localhost:5000${meal.image}`}
+              src={`https://bite-rush-one.vercel.app${meal.image}`}
               alt={meal.name}
             />
           )}
@@ -573,7 +573,7 @@ const fetchCategoryMeals = async (category) => {
 
           {restaurant.logo && (
             <img
-              src={`http://localhost:5000${restaurant.logo}`}
+              src={`https://bite-rush-one.vercel.app${restaurant.logo}`}
               alt={restaurant.name}
             />
           )}
@@ -600,7 +600,7 @@ const fetchCategoryMeals = async (category) => {
           <div className="meal-card" key={meal._id}>
             {meal.image && (
               <img
-                src={`http://localhost:5000${meal.image}`}
+                src={`https://bite-rush-one.vercel.app${meal.image}`}
                 alt={meal.name}
               />
             )}

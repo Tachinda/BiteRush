@@ -26,7 +26,7 @@ const [analytics, setAnalytics] = useState(null);
 const toggleCustomerStatus = async (customerId) => {
   try {
     const response = await fetch(
-      `http://localhost:5000/api/admin/customers/${customerId}/status`,
+      `https://bite-rush-one.vercel.app/api/admin/customers/${customerId}/status`,
       {
         method: 'PATCH',
         headers: {
@@ -60,7 +60,7 @@ const toggleCustomerStatus = async (customerId) => {
 const toggleRestaurantStatus = async (restaurantId) => {
   try {
     const response = await fetch(
-      `http://localhost:5000/api/admin/restaurants/${restaurantId}/status`,
+     `https://bite-rush-one.vercel.app/api/admin/restaurants/${restaurantId}/status`,
       {
         method: 'PATCH',
         headers: {
@@ -95,7 +95,7 @@ useEffect(() => {
   const fetchAdminStats = async () => {
     try {
       const response = await fetch(
-        'http://localhost:5000/api/admin/dashboard-stats',
+        'https://bite-rush-one.vercel.app/api/admin/dashboard-stats',
         {
           headers: {
             Authorization: `Bearer ${localStorage.getItem('token')}`
@@ -121,7 +121,7 @@ useEffect(() => {
   const fetchCustomers = async () => {
     try {
       const response = await fetch(
-        'http://localhost:5000/api/admin/customers',
+        'https://bite-rush-one.vercel.app/api/admin/customers',
         {
           headers: {
             Authorization: `Bearer ${localStorage.getItem('token')}`
@@ -149,7 +149,7 @@ useEffect(() => {
   const fetchRestaurants = async () => {
     try {
       const response = await fetch(
-        'http://localhost:5000/api/admin/restaurants',
+        'https://bite-rush-one.vercel.app/api/admin/restaurants',
         {
           headers: {
             Authorization: `Bearer ${localStorage.getItem('token')}`
@@ -178,7 +178,7 @@ useEffect(() => {
   const fetchOrders = async () => {
     try {
       const response = await fetch(
-        'http://localhost:5000/api/admin/orders',
+        'https://bite-rush-one.vercel.app/api/admin/orders',
         {
           headers: {
             Authorization: `Bearer ${localStorage.getItem('token')}`
@@ -207,7 +207,7 @@ useEffect(() => {
   const fetchAnalytics = async () => {
     try {
       const response = await fetch(
-        'http://localhost:5000/api/admin/analytics',
+        'https://bite-rush-one.vercel.app/api/admin/analytics',
         {
           headers: {
             Authorization: `Bearer ${localStorage.getItem('token')}`

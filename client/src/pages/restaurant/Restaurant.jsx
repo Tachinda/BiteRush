@@ -635,7 +635,11 @@ const response = await fetch(
   />
 ) : formData.logo ? (
   <img
-    src={`https://bite-rush-one.vercel.app${formData.logo}`}
+   src={
+  formData.logo?.startsWith('http')
+    ? formData.logo
+    : `https://bite-rush-one.vercel.app${formData.logo}`
+}
     alt="Restaurant Logo"
     width="120"
     height="120"
@@ -735,7 +739,11 @@ const response = await fetch(
         <div className="meal-image">
   {meal.image ? (
     <img
-      src={`https://bite-rush-one.vercel.app${meal.image}`}
+     src={
+  meal.image?.startsWith('http')
+    ? meal.image
+    : `https://bite-rush-one.vercel.app${meal.image}`
+}
       alt={meal.name}
     />
   ) : (

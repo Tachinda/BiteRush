@@ -417,7 +417,11 @@ const fetchCategoryMeals = async (category) => {
   >
     {restaurant.logo && (
       <img
-        src={`https://bite-rush-one.vercel.app${restaurant.logo}`}
+        src={
+  restaurant.logo?.startsWith('http')
+    ? restaurant.logo
+    : `https://bite-rush-one.vercel.app${restaurant.logo}`
+}
         alt={restaurant.name}
       />
     )}
@@ -500,7 +504,11 @@ const fetchCategoryMeals = async (category) => {
 
             {meal.image && (
               <img
-                src={`https://bite-rush-one.vercel.app${meal.image}`}
+              src={
+  meal.image?.startsWith('http')
+    ? meal.image
+    : `https://bite-rush-one.vercel.app${meal.image}`
+}
                 alt={meal.name}
               />
             )}
@@ -532,7 +540,12 @@ const fetchCategoryMeals = async (category) => {
         <div className="customer-home-popular-card" key={meal._id}>
           {meal.image && (
             <img
-              src={`https://bite-rush-one.vercel.app${meal.image}`}
+            src={
+  meal.image?.startsWith('http')
+    ? meal.image
+    : `https://bite-rush-one.vercel.app${meal.image}`
+}
+             
               alt={meal.name}
             />
           )}
@@ -573,7 +586,11 @@ const fetchCategoryMeals = async (category) => {
 
           {restaurant.logo && (
             <img
-              src={`https://bite-rush-one.vercel.app${restaurant.logo}`}
+            src={
+  restaurant.logo?.startsWith('http')
+    ? restaurant.logo
+    : `https://bite-rush-one.vercel.app${restaurant.logo}`
+}
               alt={restaurant.name}
             />
           )}
@@ -599,8 +616,11 @@ const fetchCategoryMeals = async (category) => {
         {restaurantMeals.map((meal) => (
           <div className="meal-card" key={meal._id}>
             {meal.image && (
-              <img
-                src={`https://bite-rush-one.vercel.app${meal.image}`}
+              <img src={
+  meal.image?.startsWith('http')
+    ? meal.image
+    : `https://bite-rush-one.vercel.app${meal.image}`
+}
                 alt={meal.name}
               />
             )}

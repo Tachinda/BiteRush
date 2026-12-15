@@ -544,7 +544,7 @@ const fetchCategoryMeals = async (category) => {
   meal.image?.startsWith('http')
     ? meal.image
     : `https://bite-rush-one.vercel.app${meal.image}`
-}
+            }
              
               alt={meal.name}
             />

@@ -25,7 +25,7 @@ const email = req.body.email.trim().toLowerCase();
     // Check if the email already exists
     const existingUser = await User.findOne({ email });
     
-    console.log('USER FOUND:', !!user);
+    console.log('USER FOUND:', !!existingUser);
 
     if (existingUser) {
       return res.status(400).json({
@@ -64,11 +64,12 @@ console.log('PASSWORD HASH SAVED:', user.password.startsWith('$2'));
 console.log('PASSWORD HASH SAVED:', user.password.startsWith('$2'));
 
   } catch (error) {
-    res.status(500).json({
-      message: 'Registration failed',
-      error: error.message
-    });
-  }
+  console.error('REGISTRATION ERROR:', error);
+  res.status(500).json({
+    message: 'Registration failed',
+    error: error.message
+  });
+}
 };
 export const loginUser = async (req, res) => {
   try {
@@ -216,7 +217,5 @@ if (user.role === 'restaurant') {
     });
   }
 };
-
-
 
 

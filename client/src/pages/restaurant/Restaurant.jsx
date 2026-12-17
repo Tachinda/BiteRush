@@ -301,7 +301,7 @@ const fetchDashboardStats = async () => {
     const token = localStorage.getItem('token');
 
     const response = await fetch(
-      'https://bite-rush-one.vercel.app/api/orders/dashboard-stats',
+      'http://localhost:5000/api/orders/dashboard-stats',
       {
         headers: {
           Authorization: `Bearer ${token}`

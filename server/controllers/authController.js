@@ -88,25 +88,12 @@ export const loginUser = async (req, res) => {
         message: 'Invalid email or password'
       });
     }
+   
 
-// Check if customer or user account is deactivated
-if (user.isActive === false) {
-  return res.status(403).json({
-    message: 'Your account has been deactivated. Please contact the administrator.'
-  });
-}
 
-// Check if restaurant account is deactivated
-if (user.role === 'restaurant') {
-  const restaurant = await Restaurant.findOne({ owner: user._id });
 
-  if (restaurant && restaurant.isActive === false) {
-    return res.status(403).json({
-      message: 'Your restaurant account has been deactivated. Please contact the administrator.'
-    });
-  }
-}
 
+ 
 
     // Generate JWT token
     const token = jwt.sign(

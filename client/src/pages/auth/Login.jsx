@@ -21,8 +21,8 @@ const handleSubmit = async (e) => {
 
   try {
     setLoading(true);
-    setLoading(false);
-    const response = await fetch('https://bite-rush-one.vercel.app/api/auth/login', {
+  
+    const response = await fetch('http://localhost:5000/api/auth/login', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json'
@@ -31,6 +31,7 @@ const handleSubmit = async (e) => {
     });
 
     const data = await response.json();
+    console.log('Login response:', data);
 if (response.ok) {
   localStorage.setItem('token', data.token);
   localStorage.setItem('user', JSON.stringify(data.user));

@@ -5,8 +5,9 @@ import jwt from 'jsonwebtoken';
 import Restaurant from '../models/Restaurant.js';
 export const registerUser = async (req, res) => {
   try {
-    const { name, email, password, phone, role } = req.body;
-
+   console.log('REGISTER FUNCTION REACHED');
+    const { name, password, phone, role } = req.body;
+const email = req.body.email.trim().toLowerCase();
     // Check if all fields are provided
     if (!name || !email || !password || !phone || !role) {
       return res.status(400).json({
@@ -23,6 +24,8 @@ export const registerUser = async (req, res) => {
 
     // Check if the email already exists
     const existingUser = await User.findOne({ email });
+    
+    console.log('USER FOUND:', !!user);
 
     if (existingUser) {
       return res.status(400).json({
@@ -42,6 +45,11 @@ export const registerUser = async (req, res) => {
       role
     });
 
+
+console.log('REGISTERED EMAIL:', user.email);
+console.log('PASSWORD HASH SAVED:', user.password.startsWith('$2'));
+
+
     res.status(201).json({
       message: 'Account created successfully',
       user: {
@@ -52,6 +60,8 @@ export const registerUser = async (req, res) => {
         role: user.role
       }
     });
+    console.log('REGISTERED EMAIL:', user.email);
+console.log('PASSWORD HASH SAVED:', user.password.startsWith('$2'));
 
   } catch (error) {
     res.status(500).json({
@@ -62,17 +72,26 @@ export const registerUser = async (req, res) => {
 };
 export const loginUser = async (req, res) => {
   try {
-    const { email, password } = req.body;
+    
+    const { password } = req.body;
+const normalizedEmail = req.body.email.trim().toLowerCase();
 
     // Check if fields are provided
-    if (!email || !password) {
+    if (!normalizedEmail || !password) {
       return res.status(400).json({
         message: 'Please provide email and password'
       });
     }
 
     // Find user by email
-    const user = await User.findOne({ email });
+    const user = await User.findOne({
+  email: normalizedEmail
+});
+console.log('LOGIN EMAIL:', normalizedEmail);
+console.log('USER FOUND:', !!user);
+    console.log('DATABASE:', User.db.name);
+console.log('COLLECTION:', User.collection.name);
+console.log('TOTAL USERS:', await User.countDocuments());
 
     if (!user) {
       return res.status(400).json({
@@ -82,6 +101,7 @@ export const loginUser = async (req, res) => {
 
     // Compare passwords
     const isMatch = await bcrypt.compare(password, user.password);
+    console.log('PASSWORD MATCH:', isMatch);
 
     if (!isMatch) {
       return res.status(400).json({
@@ -90,7 +110,23 @@ export const loginUser = async (req, res) => {
     }
    
 
+// Check if user account is deactivated
+if (user.isActive === false) {
+  return res.status(403).json({
+    message: 'Your account has been deactivated. Please contact the administrator.'
+  });
+}
 
+// Check if restaurant account is deactivated
+if (user.role === 'restaurant') {
+  const restaurant = await Restaurant.findOne({ owner: user._id });
+
+  if (restaurant && restaurant.isActive === false) {
+    return res.status(403).json({
+      message: 'Your restaurant account has been deactivated. Please contact the administrator.'
+    });
+  }
+}
 
 
  
@@ -180,3 +216,7 @@ if (user.role === 'restaurant') {
     });
   }
 };
+
+
+
+

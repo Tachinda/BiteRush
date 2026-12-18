@@ -85,9 +85,9 @@ const normalizedEmail = req.body.email.trim().toLowerCase();
     }
 
     // Find user by email
-    const user = await User.findOne({
+   const user = await User.findOne({
   email: normalizedEmail
-});
+}).collation({ locale: 'en', strength: 2 });
 console.log('LOGIN EMAIL:', normalizedEmail);
 console.log('USER FOUND:', !!user);
     console.log('DATABASE:', User.db.name);
